@@ -1,0 +1,33 @@
+[
+  {
+    "name": "kv-prod-core",
+    "resource_group": "rg-prod",
+    "location": "eastus",
+    "soft_delete_enabled": true,
+    "purge_protection_enabled": true,
+    "rbac_authorization": true,
+    "public_network_access": "Disabled",
+    "access_policies": []
+  },
+  {
+    "name": "kv-dev-shared",
+    "resource_group": "rg-dev",
+    "location": "westus2",
+    "soft_delete_enabled": false,
+    "purge_protection_enabled": false,
+    "rbac_authorization": false,
+    "public_network_access": "Enabled",
+    "access_policies": [
+      {
+        "object_id": "44444444-4444-4444-4444-444444444444",
+        "display_name": "Dave Dev",
+        "permissions": {"keys": ["all"], "secrets": ["all"], "certificates": ["all"]}
+      },
+      {
+        "object_id": "99999999-9999-9999-9999-999999999999",
+        "display_name": "legacy-automation-sp",
+        "permissions": {"keys": ["all"], "secrets": ["all"], "certificates": ["all"]}
+      }
+    ]
+  }
+]

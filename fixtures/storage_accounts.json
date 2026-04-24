@@ -1,0 +1,39 @@
+[
+  {
+    "name": "stgfinancereports",
+    "resource_group": "rg-finance",
+    "location": "eastus",
+    "allow_blob_public_access": true,
+    "minimum_tls_version": "TLS1_0",
+    "network_default_action": "Allow",
+    "https_only": false,
+    "containers": [
+      {"name": "reports", "public_access": "container"},
+      {"name": "exports", "public_access": "blob"}
+    ]
+  },
+  {
+    "name": "stgdevlogs",
+    "resource_group": "rg-dev",
+    "location": "westus2",
+    "allow_blob_public_access": true,
+    "minimum_tls_version": "TLS1_2",
+    "network_default_action": "Allow",
+    "https_only": true,
+    "containers": [
+      {"name": "logs", "public_access": "none"}
+    ]
+  },
+  {
+    "name": "stgprodsecure",
+    "resource_group": "rg-prod",
+    "location": "eastus",
+    "allow_blob_public_access": false,
+    "minimum_tls_version": "TLS1_2",
+    "network_default_action": "Deny",
+    "https_only": true,
+    "containers": [
+      {"name": "app-data", "public_access": "none"}
+    ]
+  }
+]

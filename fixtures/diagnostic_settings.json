@@ -1,0 +1,21 @@
+{
+  "subscription_activity_log": {
+    "enabled": true,
+    "workspace_id": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-sec/providers/Microsoft.OperationalInsights/workspaces/sec-law"
+  },
+  "entra_id": {
+    "signin_logs_to_law": true,
+    "audit_logs_to_law": true,
+    "provisioning_logs_to_law": false,
+    "risky_users_to_law": false
+  },
+  "key_vaults": {
+    "kv-prod-core": {"audit_event_to_law": true},
+    "kv-dev-shared": {"audit_event_to_law": false}
+  },
+  "storage_accounts": {
+    "stgfinancereports": {"blob_logs_to_law": false},
+    "stgprodsecure": {"blob_logs_to_law": true},
+    "stgdevlogs": {"blob_logs_to_law": false}
+  }
+}

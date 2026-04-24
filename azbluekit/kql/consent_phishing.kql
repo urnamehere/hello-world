@@ -1,0 +1,26 @@
+// Consent phishing: user consents to a third-party multi-tenant app with
+// high-risk OAuth scopes. Attackers abuse this to persist access without
+// needing the user's password — Mail.Read / offline_access on a rogue SP
+// turns an inbox into an exfil channel.
+//
+// MITRE ATT&CK: T1550.001 (Application Access Token)
+let RiskyScopes = dynamic([
+    "Mail.Read", "Mail.ReadWrite", "Mail.Send",
+    "Files.Read.All", "Files.ReadWrite.All",
+    "offline_access",
+    "Directory.Read.All", "Directory.ReadWrite.All",
+    "User.Read.All"
+]);
+AuditLogs
+| where OperationName in ("Consent to application", "Add delegated permission grant")
+| mv-expand TargetResources
+| extend AppDisplayName = tostring(TargetResources.displayName)
+| extend Details = tostring(TargetResources.modifiedProperties)
+| extend PermissionsString = extract(@"ConsentAction\.Permissions[^""]*""([^""]+)", 1, Details)
+| extend Permissions = split(PermissionsString, " ")
+| mv-expand Permission = Permissions to typeof(string)
+| where Permission in (RiskyScopes)
+| summarize Scopes = make_set(Permission), Count = count()
+    by bin(TimeGenerated, 1d), AppDisplayName,
+       InitiatedBy = tostring(InitiatedBy.user.userPrincipalName)
+| sort by TimeGenerated desc

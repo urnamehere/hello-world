@@ -1,0 +1,42 @@
+[
+  {
+    "id": "alert-001",
+    "display_name": "Suspicious PowerShell activity detected",
+    "severity": "High",
+    "status": "Active",
+    "resource": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-dev/providers/Microsoft.Compute/virtualMachines/dev-jump-01",
+    "detected_time": "2026-04-24T02:11:00Z",
+    "description": "Obfuscated PowerShell command invoked via scheduled task",
+    "attack_techniques": ["T1059.001", "T1027"]
+  },
+  {
+    "id": "alert-002",
+    "display_name": "Anonymous access to storage account",
+    "severity": "Medium",
+    "status": "Active",
+    "resource": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-finance/providers/Microsoft.Storage/storageAccounts/stgfinancereports",
+    "detected_time": "2026-04-23T19:01:00Z",
+    "description": "Container 'reports' accessed anonymously from 100 distinct IPs",
+    "attack_techniques": ["T1530"]
+  },
+  {
+    "id": "alert-003",
+    "display_name": "Impossible travel activity",
+    "severity": "High",
+    "status": "Active",
+    "resource": "henry@contoso.com",
+    "detected_time": "2026-04-24T06:03:00Z",
+    "description": "User signed in from Seattle and Cluj-Napoca within 12 minutes",
+    "attack_techniques": ["T1078.004"]
+  },
+  {
+    "id": "alert-004",
+    "display_name": "Traffic from malicious IP",
+    "severity": "Low",
+    "status": "Resolved",
+    "resource": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod/providers/Microsoft.Network/networkSecurityGroups/nsg-prod-web",
+    "detected_time": "2026-04-19T12:00:00Z",
+    "description": "Scanner from TOR exit node",
+    "attack_techniques": ["T1595"]
+  }
+]

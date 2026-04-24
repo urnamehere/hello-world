@@ -1,0 +1,42 @@
+[
+  {
+    "principal_id": "11111111-1111-1111-1111-111111111111",
+    "principal_name": "alice@contoso.com",
+    "principal_type": "User",
+    "role": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+    "assignment_type": "Permanent"
+  },
+  {
+    "principal_id": "44444444-4444-4444-4444-444444444444",
+    "principal_name": "dave@contoso.com",
+    "principal_type": "User",
+    "role": "Contributor",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod",
+    "assignment_type": "Permanent"
+  },
+  {
+    "principal_id": "99999999-9999-9999-9999-999999999999",
+    "principal_name": "legacy-automation-sp",
+    "principal_type": "ServicePrincipal",
+    "role": "Owner",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+    "assignment_type": "Permanent"
+  },
+  {
+    "principal_id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "principal_name": "deploy-sp",
+    "principal_type": "ServicePrincipal",
+    "role": "Contributor",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-prod",
+    "assignment_type": "Permanent"
+  },
+  {
+    "principal_id": "77777777-7777-7777-7777-777777777777",
+    "principal_name": "grace@contoso.com",
+    "principal_type": "User",
+    "role": "User Access Administrator",
+    "scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+    "assignment_type": "Eligible"
+  }
+]
