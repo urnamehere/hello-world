@@ -15,40 +15,89 @@ is looking for, why it matters, and how the underlying attack works.
 
 Each tier has a matching notebook under `notebooks/`.
 
-## Install
+## Getting started
+
+### Prerequisites
+
+- Python 3.10 or later
+- `pip` and `venv` (ship with modern Python)
+- (Optional) An Azure tenant — only if you later switch from bundled fixtures to live data. Mock mode needs no Azure access.
+
+### 1. Clone the repo
 
 ```bash
-pip install -e .
+git clone https://github.com/urnamehere/hello-world.git
+cd hello-world
 ```
 
-## Run
-
-Offline (uses bundled fixtures — **recommended for learning**):
+### 2. Create a virtual environment
 
 ```bash
-azbluekit run --tier basic --mock
-azbluekit run --tier intermediate --mock
-azbluekit run --tier expert --mock
-azbluekit run --tier all --mock --format json > report.json
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ```
 
-Live (needs `AZURE_TENANT_ID` + `az login` or a service principal):
+### 3. Install
+
+For the CLI plus notebooks and tests in one go:
 
 ```bash
-az login
-azbluekit run --tier basic --subscription <sub-id>
+pip install -e ".[notebooks,dev]"
+pip install nbformat                # only needed if you regenerate notebooks via scripts/build_notebooks.py
 ```
 
-## Notebooks
+Skip the `[live]` extra for now — it pulls in the Azure SDKs, but `LiveClient` is currently a documented stub that raises if called. It adds weight without functionality until real SDK calls are wired in.
+
+### 4. Smoke-test it
+
+```bash
+pytest                              # 6 tests, sub-second — should all be green
+azbluekit list --tier basic         # the 6 basic-tier checks with their lessons
+azbluekit run  --tier all --mock    # 31 findings against the bundled fixtures
+azbluekit teach BASIC-NET-001       # the lesson for one specific check
+azbluekit kql                       # list bundled KQL hunts
+azbluekit kql impossible_travel     # print a single hunt query
+```
+
+If `pytest` passes and `azbluekit run` prints a Rich-formatted table of findings, you're set up.
+
+### 5. Open the notebooks
 
 ```bash
 jupyter lab notebooks/
 ```
 
-- `01_basic_posture.ipynb` — start here
-- `02_intermediate_identity.ipynb`
-- `03_expert_hunting.ipynb`
-- `04_attack_paths.ipynb`
+Start with `00_setup.ipynb` and proceed in order:
+
+- `00_setup.ipynb` — orientation, fixture peek
+- `01_basic_posture.ipynb` — public storage, wide-open NSGs, stale guests, MFA gaps
+- `02_intermediate_identity.ipynb` — Entra role sprawl, PIM, Conditional Access, service principals
+- `03_expert_hunting.ipynb` — KQL-style correlation: impossible travel, sprays, consent phishing
+- `04_attack_paths.ipynb` — composing findings into end-to-end adversary narratives
+
+Every cell runs against the local fixtures — no Azure tenant required.
+
+### Going live (optional)
+
+Live mode is currently a documented stub: every method on `LiveClient` raises `LiveClientError` until you wire it to the matching Azure SDK call (each accessor in `azbluekit/auth.py` documents which SDK method to use). Once wired up:
+
+```bash
+pip install -e ".[live]"
+az login
+azbluekit run --tier basic --subscription <sub-id> --tenant <tenant-id>
+```
+
+You can also pipe results to JSON for downstream tooling:
+
+```bash
+azbluekit run --tier all --mock --format json > report.json
+```
+
+### Troubleshooting
+
+- **`azbluekit: command not found`** — the virtualenv isn't active, or `pip install -e .` failed. Check `which azbluekit`.
+- **`ModuleNotFoundError: nbformat`** — only matters if you run `scripts/build_notebooks.py`. The committed `.ipynb` files work without it.
+- **`FileNotFoundError` on a fixture** — run commands from the repo root. Fixtures resolve relative to the source tree, so installs from a built wheel currently won't find them.
 
 ## Layout
 
