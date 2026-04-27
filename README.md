@@ -98,6 +98,8 @@ azbluekit run --tier all --mock --format json > report.json
 - **`azbluekit: command not found`** — the virtualenv isn't active, or `pip install -e .` failed. Check `which azbluekit`.
 - **`ModuleNotFoundError: nbformat`** — only matters if you run `scripts/build_notebooks.py`. The committed `.ipynb` files work without it.
 - **`FileNotFoundError` on a fixture** — run commands from the repo root. Fixtures resolve relative to the source tree, so installs from a built wheel currently won't find them.
+- **Windows: `OSError: [Errno 2] No such file or directory` deep inside `msgraph\generated\…`** — `msgraph-sdk` ships request-builder paths longer than Windows' default 260-char `MAX_PATH`. Two fixes: (a) skip the `[live]` extra (mock mode doesn't need it), or (b) enable long paths system-wide with `Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1` from an elevated PowerShell, then reboot and reinstall. WSL also avoids the issue entirely.
+- **Windows: `WARNING: The script azbluekit.exe is installed in '…\Scripts' which is not on PATH`** — either add that `Scripts` folder to your user `Path`, or run the CLI as a module: `python -m azbluekit.cli run --tier basic --mock`.
 
 ## Layout
 
