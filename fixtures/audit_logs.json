@@ -1,0 +1,48 @@
+[
+  {
+    "activity_date_time": "2026-04-24T04:12:00Z",
+    "activity": "Consent to application",
+    "initiated_by": "dave@contoso.com",
+    "target_resources": [
+      {"type": "ServicePrincipal", "display_name": "Fax-O-Matic Pro"}
+    ],
+    "additional_details": {
+      "permissions": "Mail.Read Mail.Send offline_access",
+      "consent_type": "Principal"
+    },
+    "result": "success"
+  },
+  {
+    "activity_date_time": "2026-04-23T18:44:00Z",
+    "activity": "Add member to role",
+    "initiated_by": "henry@contoso.com",
+    "target_resources": [
+      {"type": "User", "display_name": "carol_contoso.com#EXT#"},
+      {"type": "Role", "display_name": "Global Administrator"}
+    ],
+    "result": "success"
+  },
+  {
+    "activity_date_time": "2026-04-23T03:02:00Z",
+    "activity": "Update inbox rule",
+    "initiated_by": "frank@contoso.com",
+    "target_resources": [
+      {"type": "InboxRule", "display_name": "Forward invoices"}
+    ],
+    "additional_details": {
+      "forward_to": "external-attacker@mailinator.com",
+      "move_to_folder": "RSS Feeds",
+      "mark_as_read": true
+    },
+    "result": "success"
+  },
+  {
+    "activity_date_time": "2026-04-20T11:00:00Z",
+    "activity": "Add service principal credentials",
+    "initiated_by": "legacy-automation-sp",
+    "target_resources": [
+      {"type": "ServicePrincipal", "display_name": "deploy-sp"}
+    ],
+    "result": "success"
+  }
+]

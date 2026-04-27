@@ -1,0 +1,24 @@
+// Role assignments that landed *outside* the Privileged Identity
+// Management flow. PIM activations are logged by the "MS-PIM" SP —
+// anything else granting a high-privilege role is an anomaly worth
+// reviewing (adversary persistence or a shadow admin).
+//
+// MITRE ATT&CK: T1098.003 (Additional Cloud Roles)
+let Tier0Roles = dynamic([
+    "Global Administrator",
+    "Privileged Role Administrator",
+    "Privileged Authentication Administrator",
+    "User Access Administrator",
+    "Owner"
+]);
+AuditLogs
+| where OperationName in ("Add member to role", "Add eligible member to role")
+| mv-expand TargetResources
+| extend RoleName = tostring(TargetResources.displayName)
+| where RoleName in (Tier0Roles)
+| extend Actor = tostring(InitiatedBy.user.userPrincipalName),
+         ActorApp = tostring(InitiatedBy.app.displayName)
+| where ActorApp != "MS-PIM"       // exclude normal PIM flow
+| project TimeGenerated, RoleName, Actor, ActorApp,
+          Target = tostring(TargetResources.userPrincipalName)
+| sort by TimeGenerated desc

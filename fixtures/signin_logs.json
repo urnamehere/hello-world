@@ -1,0 +1,63 @@
+[
+  {
+    "created": "2026-04-24T06:00:00Z",
+    "user_principal_name": "henry@contoso.com",
+    "ip_address": "203.0.113.44",
+    "location": "Cluj-Napoca, RO",
+    "app": "Azure Portal",
+    "status": "Success",
+    "risk_level": "high",
+    "risk_detail": "unfamiliarFeatures",
+    "mfa_result": "satisfiedByClaim"
+  },
+  {
+    "created": "2026-04-24T05:48:00Z",
+    "user_principal_name": "henry@contoso.com",
+    "ip_address": "198.51.100.17",
+    "location": "Seattle, US",
+    "app": "Microsoft Graph PowerShell",
+    "status": "Success",
+    "risk_level": "none",
+    "mfa_result": "satisfiedByClaim"
+  },
+  {
+    "created": "2026-04-23T22:11:00Z",
+    "user_principal_name": "dave@contoso.com",
+    "ip_address": "192.0.2.77",
+    "location": "Lagos, NG",
+    "app": "Office 365",
+    "status": "Failure",
+    "failure_reason": "InvalidUserNameOrPassword",
+    "risk_level": "medium"
+  },
+  {
+    "created": "2026-04-23T22:11:20Z",
+    "user_principal_name": "dave@contoso.com",
+    "ip_address": "192.0.2.77",
+    "location": "Lagos, NG",
+    "app": "Office 365",
+    "status": "Failure",
+    "failure_reason": "InvalidUserNameOrPassword",
+    "risk_level": "medium"
+  },
+  {
+    "created": "2026-04-23T22:12:00Z",
+    "user_principal_name": "dave@contoso.com",
+    "ip_address": "192.0.2.77",
+    "location": "Lagos, NG",
+    "app": "Office 365",
+    "status": "Success",
+    "risk_level": "high",
+    "risk_detail": "anonymizedIPAddress"
+  },
+  {
+    "created": "2026-04-22T10:14:00Z",
+    "user_principal_name": "alice@contoso.com",
+    "ip_address": "10.0.0.5",
+    "location": "Seattle, US",
+    "app": "Azure Portal",
+    "status": "Success",
+    "risk_level": "none",
+    "mfa_result": "satisfiedByClaim"
+  }
+]

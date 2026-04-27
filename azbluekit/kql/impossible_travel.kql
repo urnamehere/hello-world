@@ -1,0 +1,22 @@
+// Impossible travel: same user authenticating from geographically
+// distant locations within a window that could not be physically
+// traveled. Classic ATO indicator. Tunable threshold below.
+//
+// MITRE ATT&CK: T1078.004 (Cloud Accounts)
+let WindowMinutes = 60;
+SigninLogs
+| where ResultType == 0
+| where isnotempty(UserPrincipalName) and isnotempty(Location)
+| project TimeGenerated, UserPrincipalName, IPAddress, Location,
+          City = tostring(LocationDetails.city),
+          Country = tostring(LocationDetails.countryOrRegion)
+| sort by UserPrincipalName asc, TimeGenerated asc
+| serialize
+| extend prevTime = prev(TimeGenerated, 1),
+         prevCountry = prev(Country, 1),
+         prevUser = prev(UserPrincipalName, 1)
+| where UserPrincipalName == prevUser
+| where Country != prevCountry
+| where datetime_diff('minute', TimeGenerated, prevTime) between (0 .. WindowMinutes)
+| project TimeGenerated, UserPrincipalName, From = prevCountry, To = Country,
+          DeltaMinutes = datetime_diff('minute', TimeGenerated, prevTime)

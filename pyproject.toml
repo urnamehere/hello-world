@@ -1,0 +1,62 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "azbluekit"
+version = "0.1.0"
+description = "Azure Blue Team learning kit: basic-to-expert posture audits and threat hunting"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "azbluekit contributors" }]
+keywords = ["azure", "security", "blue-team", "defender", "sentinel", "kql", "entra"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Information Technology",
+    "Topic :: Security",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "rich>=13.7",
+    "click>=8.1",
+]
+
+[project.optional-dependencies]
+live = [
+    "azure-identity>=1.15",
+    "azure-mgmt-resource>=23.0",
+    "azure-mgmt-storage>=21.0",
+    "azure-mgmt-network>=25.0",
+    "azure-mgmt-keyvault>=10.3",
+    "azure-mgmt-authorization>=4.0",
+    "azure-mgmt-monitor>=6.0",
+    "azure-monitor-query>=1.2",
+    "msgraph-sdk>=1.2",
+]
+notebooks = [
+    "jupyterlab>=4.0",
+    "pandas>=2.1",
+    "matplotlib>=3.8",
+    "networkx>=3.2",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-cov>=4.1",
+]
+
+[project.scripts]
+azbluekit = "azbluekit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["azbluekit*"]
+
+[tool.setuptools.package-data]
+azbluekit = ["kql/*.kql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"

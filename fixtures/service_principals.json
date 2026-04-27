@@ -1,0 +1,38 @@
+[
+  {
+    "id": "99999999-9999-9999-9999-999999999999",
+    "display_name": "legacy-automation-sp",
+    "app_id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "account_enabled": true,
+    "credentials": [
+      {"type": "password", "end_date": "2027-01-01T00:00:00Z"},
+      {"type": "password", "end_date": "2024-01-01T00:00:00Z"}
+    ],
+    "graph_app_roles": [
+      "Directory.ReadWrite.All",
+      "Application.ReadWrite.All",
+      "RoleManagement.ReadWrite.Directory"
+    ],
+    "owners": []
+  },
+  {
+    "id": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "display_name": "deploy-sp",
+    "app_id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+    "account_enabled": true,
+    "credentials": [
+      {"type": "certificate", "end_date": "2026-10-01T00:00:00Z"}
+    ],
+    "graph_app_roles": ["Application.Read.All"],
+    "owners": ["alice@contoso.com"]
+  },
+  {
+    "id": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "display_name": "report-reader-sp",
+    "app_id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+    "account_enabled": true,
+    "credentials": [],
+    "graph_app_roles": [],
+    "owners": ["alice@contoso.com"]
+  }
+]

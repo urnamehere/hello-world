@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ca-001",
+    "display_name": "Require MFA for all users",
+    "state": "enabledForReportingButNotEnforced",
+    "conditions": {
+      "users": {"include": ["All"], "exclude": []},
+      "applications": {"include": ["All"]},
+      "client_app_types": ["all"]
+    },
+    "grant_controls": {"operator": "OR", "built_in_controls": ["mfa"]}
+  },
+  {
+    "id": "ca-002",
+    "display_name": "Block legacy authentication",
+    "state": "disabled",
+    "conditions": {
+      "users": {"include": ["All"]},
+      "client_app_types": ["exchangeActiveSync", "other"]
+    },
+    "grant_controls": {"operator": "OR", "built_in_controls": ["block"]}
+  },
+  {
+    "id": "ca-003",
+    "display_name": "Require MFA for admins",
+    "state": "enabled",
+    "conditions": {
+      "users": {
+        "include_roles": ["62e90394-69f5-4237-9190-012177145e10"],
+        "exclude": []
+      },
+      "applications": {"include": ["All"]}
+    },
+    "grant_controls": {"operator": "OR", "built_in_controls": ["mfa"]}
+  }
+]

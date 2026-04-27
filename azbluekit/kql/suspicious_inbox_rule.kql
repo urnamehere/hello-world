@@ -1,0 +1,16 @@
+// Suspicious inbox rule: post-compromise persistence via auto-forwarding
+// or burying security alerts in RSS/Deleted Items. A classic BEC pattern.
+//
+// MITRE ATT&CK: T1564.008 (Hide Artifacts: Email Hiding Rules)
+OfficeActivity
+| where Operation in ("New-InboxRule", "Set-InboxRule", "UpdateInboxRules")
+| extend
+    RuleParams = parse_json(tostring(Parameters)),
+    ForwardTo = extract(@"ForwardTo""\s*:\s*""([^""]+)", 1, tostring(Parameters)),
+    MoveToFolder = extract(@"MoveToFolder""\s*:\s*""([^""]+)", 1, tostring(Parameters)),
+    DeleteMessage = extract(@"DeleteMessage""\s*:\s*""?([^""\s,}]+)", 1, tostring(Parameters))
+| where isnotempty(ForwardTo)
+    or MoveToFolder in ("RSS Feeds", "RSS Subscriptions", "Deleted Items", "Archive")
+    or tolower(DeleteMessage) == "true"
+| project TimeGenerated, UserId, ClientIP, Operation, ForwardTo, MoveToFolder, DeleteMessage
+| sort by TimeGenerated desc
