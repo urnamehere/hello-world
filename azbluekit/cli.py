@@ -90,5 +90,26 @@ def kql_cmd(name: str | None) -> None:
     console.print(kql_mod.load(name))
 
 
+@main.command("gui")
+@click.option("--host", default="127.0.0.1", show_default=True, help="Bind address.")
+@click.option("--port", default=5000, show_default=True, type=int, help="TCP port.")
+@click.option("--debug/--no-debug", default=False, help="Run Flask in debug mode (autoreload).")
+def gui_cmd(host: str, port: int, debug: bool) -> None:
+    """Launch the editable lab GUI in the browser.
+
+    Loads the bundled fixtures into mutable in-memory state. Edit any
+    document, save, and reload the findings page to watch checks fire or
+    clear in real time. Requires the ``[gui]`` extra (Flask).
+    """
+    try:
+        from azbluekit.gui import create_app
+    except RuntimeError as exc:  # pragma: no cover - depends on optional install
+        click.echo(str(exc), err=True)
+        sys.exit(2)
+    app = create_app()
+    click.echo(f"azbluekit lab on http://{host}:{port}/  (Ctrl-C to stop)")
+    app.run(host=host, port=port, debug=debug)
+
+
 if __name__ == "__main__":  # pragma: no cover
     main()

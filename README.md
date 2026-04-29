@@ -61,7 +61,25 @@ azbluekit kql impossible_travel     # print a single hunt query
 
 If `pytest` passes and `azbluekit run` prints a Rich-formatted table of findings, you're set up.
 
-### 5. Open the notebooks
+### 5. (Optional) Launch the lab GUI
+
+A small Flask web UI lets you mutate the simulated tenant in the browser
+and watch checks fire or clear in real time — handy for "what does my
+fixture have to look like for this finding to disappear?" experiments.
+
+```bash
+pip install -e ".[gui]"
+azbluekit gui                       # http://127.0.0.1:5000
+azbluekit gui --port 8080 --debug   # custom port + autoreload
+```
+
+Open the page, pick a fixture from the sidebar (storage accounts, NSGs,
+users, conditional access, sign-in logs, …), edit the JSON, save, and
+reload the findings page. The lab keeps everything in memory — bundled
+fixtures on disk are never modified, and the **Reset fixtures** button
+restores the original state.
+
+### 6. Open the notebooks
 
 ```bash
 jupyter lab notebooks/
@@ -107,6 +125,7 @@ azbluekit run --tier all --mock --format json > report.json
 azbluekit/
   checks/            one module per tier, each check is a small class
   kql/               library of hunt queries (loadable at runtime)
+  gui/               Flask lab UI: editable fixtures + live findings
   auth.py            credential + client factory (live or mock)
   mock.py            fixture-backed fakes for offline learning
   reporting.py       text + json renderers, severity + ATT&CK tags
@@ -121,3 +140,5 @@ tests/               unit tests that run against fixtures
 This is a **defensive / audit** tool. It only performs read operations
 against the Microsoft Graph and Azure Resource Manager APIs. There is no
 mutation code path — every check is wired through read-only SDK methods.
+The lab GUI mutates only the in-memory copy of the bundled fixtures and
+never writes back to disk or to any Azure tenant.

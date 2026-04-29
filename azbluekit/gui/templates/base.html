@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}azbluekit lab{% endblock %}</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">azbluekit <span class="muted">lab</span></a>
+    <nav>
+      <a href="{{ url_for('index') }}">Findings</a>
+      <form action="{{ url_for('reset') }}" method="post" class="inline">
+        <button type="submit" class="link-button" title="Reload all fixtures from disk">Reset fixtures</button>
+      </form>
+    </nav>
+  </header>
+  <div class="page">
+    <aside class="sidebar">
+      <h2>Tenant data</h2>
+      <p class="hint">Edit any document, save, then re-run checks to see findings change.</p>
+      <ul class="fixture-list">
+        {% for key, _filename, label, kind in fixture_files %}
+          <li>
+            <a href="{{ url_for('edit_fixture', key=key) }}"
+               class="{% if request.endpoint == 'edit_fixture' and request.view_args.key == key %}active{% endif %}">
+              {{ label }} <span class="muted">{{ kind }}</span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </aside>
+    <main class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul class="flashes">
+            {% for category, message in messages %}
+              <li class="flash flash-{{ category }}">{{ message }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>

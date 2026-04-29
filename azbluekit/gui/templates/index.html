@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}azbluekit lab — findings{% endblock %}
+{% block content %}
+  <section class="panel">
+    <h1>Live findings</h1>
+    <p class="muted">
+      Checks run every page load against the in-memory tenant.
+      Edit fixtures on the left, reload here to see what changed.
+    </p>
+    <form method="get" class="tier-form">
+      <label for="tier">Tier:</label>
+      <select id="tier" name="tier" onchange="this.form.submit()">
+        {% for choice in tier_choices %}
+          <option value="{{ choice }}" {% if choice == tier %}selected{% endif %}>{{ choice }}</option>
+        {% endfor %}
+      </select>
+      <noscript><button type="submit">Run</button></noscript>
+    </form>
+
+    <div class="summary">
+      <span class="total">{{ total }} finding{{ '' if total == 1 else 's' }}</span>
+      {% for sev, count in summary.items() %}
+        {% if count %}
+          <span class="badge sev-{{ sev }}">{{ count }} {{ sev }}</span>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% if findings %}
+      <table class="findings">
+        <thead>
+          <tr>
+            <th>Severity</th>
+            <th>Check</th>
+            <th>Resource</th>
+            <th>Detail</th>
+            <th>ATT&amp;CK</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for f in findings %}
+            <tr>
+              <td><span class="badge sev-{{ f.severity }}">{{ f.severity }}</span></td>
+              <td>
+                <strong>{{ f.check_id }}</strong><br>
+                <span class="muted">{{ f.title }}</span>
+              </td>
+              <td class="mono">{{ f.resource }}</td>
+              <td>{{ f.detail }}</td>
+              <td class="mono">{{ f.attack_techniques | join(', ') or '—' }}</td>
+            </tr>
+            {% if f.remediation %}
+              <tr class="remediation-row">
+                <td></td>
+                <td colspan="4"><span class="muted">Fix:</span> {{ f.remediation }}</td>
+              </tr>
+            {% endif %}
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="empty">
+        No findings at this tier. Either you've fixed everything, or you've
+        edited the fixtures into a clean state — flip something back on the
+        left to make a check fire again.
+      </div>
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Available checks</h2>
+    {% for group in checks_overview %}
+      <h3 class="tier-heading">{{ group.tier }}</h3>
+      <ul class="check-list">
+        {% for c in group.checks %}
+          <li>
+            <strong>{{ c.id }}</strong> — {{ c.title }}
+            <p class="muted">{{ c.teaches }}</p>
+            {% if c.attack_techniques %}
+              <p class="mono muted">ATT&amp;CK: {{ c.attack_techniques | join(', ') }}</p>
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </section>
+{% endblock %}

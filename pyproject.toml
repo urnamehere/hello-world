@@ -43,9 +43,13 @@ notebooks = [
     "matplotlib>=3.8",
     "networkx>=3.2",
 ]
+gui = [
+    "flask>=3.0",
+]
 dev = [
     "pytest>=7.4",
     "pytest-cov>=4.1",
+    "flask>=3.0",
 ]
 
 [project.scripts]
@@ -55,7 +59,7 @@ azbluekit = "azbluekit.cli:main"
 include = ["azbluekit*"]
 
 [tool.setuptools.package-data]
-azbluekit = ["kql/*.kql"]
+azbluekit = ["kql/*.kql", "gui/templates/*.html", "gui/static/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
